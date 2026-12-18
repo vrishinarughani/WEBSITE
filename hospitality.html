@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRINEX | Hospitality Lighting</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#C9A84C;--gold-light:#E8C96B;--dark:#0a0a0a;--dark2:#111111;--dark3:#1a1a1a;--white:#ffffff;--gray:#888888;--gray-light:#cccccc;}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family: 'Plus Jakarta Sans', sans-serif;background:var(--dark);color:#f5f0e8;overflow-x:hidden;cursor:none;}
+  .cursor{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+  .cursor-ring{width:36px;height:36px;border:1px solid rgba(201,168,76,0.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease;}
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: 110px; padding: 0 60px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(to bottom, rgba(10,10,10,0.97), transparent); transition: all 0.4s; overflow: visible; }
+  nav.scrolled { background: rgba(10,10,10,0.98); border-bottom: 1px solid rgba(201,168,76,0.15); height: 110px; padding: 0 60px; }
+  .nav-logo { display: flex; align-items: center; }
+  .nav-logo img { height: 250px; width: auto; display: block; transition: height 0.4s; }
+  nav.scrolled .nav-logo img { height: 250px; }
+  .nav-links{display:flex;gap:40px;list-style:none;align-items:center;}
+  .nav-links a{font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray-light);text-decoration:none;position:relative;transition:color 0.3s;align-items:center;}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s;align-items:center;}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold);}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+
+  /* Hamburger button */
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;width:28px;z-index:1100;}
+  .hamburger span{display:block;width:100%;height:2px;background:var(--gold);transition:all 0.3s;}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* Mobile dropdown menu */
+  .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8,8,8,0.98);z-index:1050;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;opacity:0;pointer-events:none;transition:opacity 0.35s;}
+  .mobile-menu.open{opacity:1;pointer-events:auto;}
+  .mobile-menu a{font-size:18px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gray-light);text-decoration:none;transition:color 0.3s;}
+  .mobile-menu a:hover,.mobile-menu a.active{color:var(--gold);}
+  .mobile-menu-logo{position:absolute;top:28px;left:24px;}
+  .mobile-menu-logo img{height:50px;}
+
+  .page-hero{min-height:60vh;display:flex;align-items:flex-end;padding:0 60px 80px;position:relative;overflow:hidden;margin-top:96px;}
+  .page-hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block;z-index:0;}
+  .page-hero::before{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(to right,rgba(10,10,10,0.97) 0%,rgba(10,10,10,0.75) 40%,rgba(10,10,10,0.35) 70%,rgba(10,10,10,0.15) 100%),linear-gradient(to top,rgba(10,10,10,0.9) 0%,rgba(10,10,10,0.3) 40%,transparent 70%);}
+  .page-hero-num{position:absolute;right:60px;top:50%;transform:translateY(-50%);font-family:'Plus Jakarta Sans',sans-serif;font-size:200px;font-weight:700;color:rgba(201,168,76,0.06);line-height:1;user-select:none;z-index:2;}
+  .page-hero>div:last-of-type{position:relative;z-index:2;}
+  .page-hero-num{position:absolute;right:60px;top:50%;transform:translateY(-50%);font-family: 'Plus Jakarta Sans', sans-serif;font-size:200px;font-weight:300;color:rgba(201,168,76,0.04);line-height:1;user-select:none;}
+  .page-hero-tag::before{content:'';width:30px;height:1px;background:var(--gold);}
+  .page-hero h1{font-family: 'Plus Jakarta Sans', sans-serif;font-size:clamp(48px,7vw,96px);font-weight:300;line-height:1;color:var(--white);}
+  .page-hero h1 em{color:var(--gold);font-style:italic;}
+  .page-hero-sub{max-width:500px;font-size:14px;font-weight:300;line-height:1.8;color:var(--gray-light);margin-top:24px;}
+  .page-hero-figure{position:absolute;right:60px;top:50%;transform:translateY(-50%);width:45%;max-width:720px;height:70%;border-radius:6px;overflow:hidden;box-shadow:0 20px 40px rgba(0,0,0,0.45);background:linear-gradient(180deg,rgba(0,0,0,0.12),rgba(0,0,0,0.36));}
+  .page-hero-figure img{width:100%;height:100%;object-fit:cover;display:block;}
+  .content-section{padding:100px 60px;}
+  .content-section:nth-child(even){background:var(--dark2);}
+  .section-label{font-size:9px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:14px;}
+  .section-label::before{content:'';width:30px;height:1px;background:var(--gold);}
+  h2{font-family: 'Plus Jakarta Sans', sans-serif;font-size:clamp(32px,4vw,54px);font-weight:400;line-height:1.1;margin-bottom:40px;}
+  h2 strong{color:var(--gold);}
+  .why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:60px;}
+  .why-card{background:var(--dark3);padding:44px 36px;position:relative;transition:background 0.3s;}
+  .why-card:hover{background:#1f1f1f;}
+  .why-card h3{font-family: 'Plus Jakarta Sans', sans-serif;font-size:22px;color:var(--white);margin-bottom:12px;}
+  .why-card p{font-size:13px;line-height:1.8;color:var(--gray);font-weight:300;}
+  .why-card::after{content:'';position:absolute;bottom:0;left:36px;right:36px;height:1px;background:linear-gradient(to right,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+  .why-card:hover::after{transform:scaleX(1);}
+  .types-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:48px;}
+  .type-item{display:flex;gap:24px;align-items:flex-start;padding:32px;border:1px solid rgba(201,168,76,0.08);transition:border-color 0.3s;}
+  .type-item:hover{border-color:rgba(201,168,76,0.3);}
+  .type-num{font-family: 'Plus Jakarta Sans', sans-serif;font-size:48px;font-weight:300;color:rgba(201,168,76,0.2);line-height:1;flex-shrink:0;}
+  .type-item h3{font-family: 'Plus Jakarta Sans', sans-serif;font-size:20px;color:var(--white);margin-bottom:8px;}
+  .type-item p{font-size:13px;line-height:1.7;color:var(--gray);font-weight:300;}
+  .process-row{display:flex;gap:0;margin-top:56px;}
+  .process-step{flex:1;padding:36px 28px;border-left:1px solid rgba(201,168,76,0.12);position:relative;}
+  .process-step:last-child{border-right:1px solid rgba(201,168,76,0.12);}
+  .process-step-num{font-family: 'Plus Jakarta Sans', sans-serif;font-size:48px;color:rgba(201,168,76,0.12);line-height:1;margin-bottom:16px;}
+  .process-step h3{font-size:12px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+  .process-step p{font-size:13px;line-height:1.7;color:var(--gray);font-weight:300;}
+  .process-step::before{content:'';position:absolute;top:0;left:0;width:3px;height:0;background:var(--gold);transition:height 0.5s;}
+  .process-step:hover::before{height:100%;}
+  .cta-band{background:linear-gradient(135deg,#141200,#1a1500);border-top:1px solid rgba(201,168,76,0.12);border-bottom:1px solid rgba(201,168,76,0.12);padding:80px 60px;display:flex;align-items:center;justify-content:space-between;gap:40px;}
+  .cta-band h2{font-family: 'Plus Jakarta Sans', sans-serif;font-size:clamp(28px,3vw,44px);font-weight:300;margin:0;}
+  .cta-band h2 em{color:var(--gold);font-style:italic;}
+  .btn-gold{padding:18px 48px;background:var(--gold);color:var(--dark);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-decoration:none;transition:background 0.3s;white-space:nowrap;}
+  .btn-gold:hover{background:var(--gold-light);}
+  footer{background:#050505;border-top:1px solid rgba(201,168,76,0.1);padding:32px 60px;display:flex;align-items:center;justify-content:space-between;}
+  .f-logo img{height:250px;opacity:0.85;}
+  .f-copy{font-size:11px;color:var(--gray);}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}
+  @media(max-width:900px){nav{padding:14px 24px;}.page-hero{padding:0 24px 60px;}.page-hero-num{display:none;}.page-hero-img{display:none;}.content-section{padding:70px 24px;}.why-grid{grid-template-columns:1fr;}.types-grid{grid-template-columns:1fr;}.process-row{flex-direction:column;}.process-step{border-left:none;border-top:1px solid rgba(201,168,76,0.12);}.process-step:last-child{border-right:none;}.cta-band{flex-direction:column;padding:60px 24px;text-align:center;}footer{flex-direction:column;gap:16px;text-align:center;padding:28px 24px;}}
+</style>
+
+<style>
+    /* Photo gallery */
+    .photo-gallery { display: grid; grid-template-columns: repeat(3,1fr); gap: 3px; margin-top: 60px; }
+    .photo-gallery.two-col { grid-template-columns: 2fr 1fr; }
+    .photo-item { position: relative; overflow: hidden; aspect-ratio: 4/3; background: var(--dark3); }
+    .photo-item.tall { aspect-ratio: 4/5; }
+    .photo-item img { width: 100%; height: 100%; object-fit: cover; display: block; filter: brightness(0.88); transition: transform 0.6s ease, filter 0.4s ease; }
+    .photo-item:hover img { transform: scale(1.06); filter: brightness(1); }
+    .photo-item-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 16px 20px; background: linear-gradient(to top, rgba(0,0,0,0.75), transparent); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.7); opacity: 0; transition: opacity 0.3s; }
+    .photo-item:hover .photo-item-label { opacity: 1; }
+    @media(max-width:900px){ .photo-gallery, .photo-gallery.two-col { grid-template-columns: 1fr; } }
+    
+</style>
+<link rel="stylesheet" href="assets/css/site-enhancements.css">
+</head>
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+<nav id="navbar" aria-label="Main navigation">
+  <a href="/" class="nav-logo" aria-label="PRINEX home"><img src="assets/images/site/logo-cropped.png" alt="PRINEX | Redefining Elegance" width="277" height="151"></a>
+  <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="about.html">About Us</a></li>
+      <li><a href="expertise.html">Our Expertise</a></li>
+      <li><a href="project.html">Our Projects</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation" aria-controls="mobileMenu" aria-expanded="false">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Main navigation" aria-hidden="true" inert>
+  <a href="/" class="mobile-menu-logo" aria-label="PRINEX home"><img src="assets/images/site/logo-cropped.png" alt="PRINEX | Redefining Elegance" width="277" height="151"></a>
+  <button class="mobile-menu-close" type="button" aria-label="Close navigation">&times;</button>
+  <nav class="mobile-menu-links" aria-label="Mobile navigation">
+    <a href="/">Home</a>
+    <a href="about.html">About Us</a>
+    <a href="expertise.html">Our Expertise</a>
+    <a href="project.html">Our Projects</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <div class="mobile-menu-footer" aria-hidden="true">PRINEX | Redefining Elegance</div>
+</div>
+
+<div class="page-hero">
+  <img class="page-hero-img" src="assets/images/site/Hospitality-Lightings.png" alt="Hospitality lighting" width="1536" height="1024" fetchpriority="high">
+  <div class="page-hero-num">05</div>
+  <div>
+    <div class="page-hero-tag">Lighting Expertise</div>
+    <h1>Hospitality<br><em>Lighting</em></h1>
+    <p class="page-hero-sub">Evocative lighting atmospheres for hotels, restaurants, and resorts that guests experience and never forget.</p>
+  </div>
+</div>
+
+<div class="content-section">
+  <div class="reveal"><div class="section-label">Why It Matters</div></div>
+  <h2 class="reveal">Lighting is what turns a stay into <strong>a memory</strong></h2>
+  <div class="why-grid">
+    <div class="why-card reveal d1">
+      <h3>Drives Guest Experience</h3>
+      <p>Lighting influences how long guests stay, how much they spend, and whether they return or recommend your property.</p>
+    </div>
+    <div class="why-card reveal d2">
+      <h3>Enhances Food Appeal</h3>
+      <p>Warm, high-CRI restaurant lighting makes food look more appetising and elevates the perceived quality of every dining experience.</p>
+    </div>
+    <div class="why-card reveal d3">
+      <h3>Supports Operations</h3>
+      <p>Back-of-house and service area lighting improves staff efficiency, reduces errors, and maintains operational safety standards.</p>
+    </div>
+    
+  </div>
+</div>
+<div class="photo-gallery reveal">
+    <div class="photo-item">
+      <img src="assets/images/domains/hospitality-1.png" alt="Hotel lighting" width="1426" height="1103" loading="lazy" decoding="async">
+      <div class="photo-item-label">Hotel Lobby</div>
+    </div>
+    <div class="photo-item">
+      <img src="assets/images/domains/hospitality-2.png" alt="Restaurant lighting" width="1402" height="1122" loading="lazy" decoding="async">
+      <div class="photo-item-label">Restaurant</div>
+    </div>
+    <div class="photo-item">
+      <img src="assets/images/domains/hospitality-3.png" alt="Hospitality lighting" width="1536" height="1024" loading="lazy" decoding="async">
+      <div class="photo-item-label">Guest Room</div>
+    </div>
+  </div>
+
+<div class="content-section">
+  <div class="reveal"><div class="section-label">Solutions We Offer</div></div>
+  <h2 class="reveal">Hospitality lighting <strong>types & applications</strong></h2>
+  <div class="types-grid">
+    <div class="type-item reveal d1"><div class="type-num">01</div><div><h3>Hotel Lobby & Reception</h3><p>Grand statement chandeliers and warm cove lighting that set a luxurious, welcoming arrival tone for every guest.</p></div></div>
+    <div class="type-item reveal d2"><div class="type-num">02</div><div><h3>Guest Room Lighting</h3><p>Dimmable, multi-scene systems that let guests personalise their ambiance for sleep, work, or relaxation with ease.</p></div></div>
+    <div class="type-item reveal d1"><div class="type-num">03</div><div><h3>Restaurant & Bar</h3><p>Warm pendant, downlight, and backlit bar systems that create intimate, appetite-stimulating dining atmospheres.</p></div></div>
+    <div class="type-item reveal d2"><div class="type-num">04</div><div><h3>Banquet & Event Halls</h3><p>Flexible, programmable lighting systems adaptable for weddings, conferences, galas, and all types of events.</p></div></div>
+    <div class="type-item reveal d1"><div class="type-num">05</div><div><h3>Spa & Wellness</h3><p>Ultra-low, warm, flicker-free lighting for treatment rooms, relaxation lounges, and wellness zones that calm the senses.</p></div></div>
+    <div class="type-item reveal d2"><div class="type-num">06</div><div><h3>Pool & Outdoor Dining</h3><p>IP68-rated underwater lights and weatherproof garden fittings for stunning poolside and alfresco dining spaces.</p></div></div>
+  </div>
+</div>
+
+<div class="content-section">
+  <div class="reveal"><div class="section-label">Our Process</div></div>
+  <h2 class="reveal">How we <strong>deliver your project</strong></h2>
+  <div class="process-row">
+    <div class="process-step reveal d1"><div class="process-step-num">01</div><h3>Brand Understanding</h3><p>We study your property's brand, target guest profile, interior design language, and operational requirements.</p></div>
+    <div class="process-step reveal d2"><div class="process-step-num">02</div><h3>Scene Planning</h3><p>Scene-by-scene lighting design for each space  from arrival to dining to sleep  with mood boards and renders.</p></div>
+    <div class="process-step reveal d3"><div class="process-step-num">03</div><h3>Installation</h3><p>Phased installation that works around hotel operations, ensuring minimal disruption to guests and staff.</p></div>
+    <div class="process-step reveal"><div class="process-step-num">04</div><h3>Training & Support</h3><p>Staff training on control systems and ongoing maintenance support to keep every space looking its best.</p></div>
+  </div>
+</div>
+
+<div class="cta-band reveal">
+  <h2>Ready to create <em>unforgettable guest experiences?</em></h2>
+  <a href="/#contact" class="btn-gold">Talk to Us</a>
+</div>
+
+<footer>
+  <div class="f-logo"><img src="assets/images/site/logo-cropped.png" alt="PRINEX" width="277" height="151"></div>
+  <div class="f-copy">© 2025 prinex.co.in &nbsp;|&nbsp; Redefining Elegance</div>
+</footer>
+<script>
+  
+  const obs=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+// Mobile menu toggle
+  
+
+
+   
+</script>
+<script src="assets/js/site-enhancements.js" defer></script>
+</body>
+</html>
+
+

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="PRINEX provides premium architectural lighting design and solutions for residential, commercial, hospitality, landscape, and facade projects across India.">
+  <meta name="theme-color" content="#0a0a0a">
+  <title>PRINEX | Premium Architectural Lighting Solutions</title>
+  <link rel="icon" href="assets/images/site/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site-enhancements.css">
+  <style>
+    :root { --gold:#c9a84c; --gold-light:#e8c96b; --dark:#0a0a0a; --dark2:#111; --dark3:#1a1a1a; --white:#fff; --gray:#999; --gray-light:#ccc; }
+    *,*::before,*::after { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--dark); color:#f5f0e8; font-family:'Plus Jakarta Sans',sans-serif; overflow-x:hidden; }
+    a { color:inherit; }
+    .skip-link { position:fixed; left:16px; top:12px; z-index:2000; padding:12px 16px; background:var(--gold); color:var(--dark); transform:translateY(-150%); }
+    .skip-link:focus { transform:translateY(0); }
+    nav { position:fixed; inset:0 0 auto; z-index:1000; height:96px; padding:0 60px; display:flex; align-items:center; justify-content:space-between; background:linear-gradient(to bottom,rgba(10,10,10,.97),rgba(10,10,10,.62)); border-bottom:1px solid rgba(201,168,76,.12); }
+    .nav-links { display:flex; gap:32px; align-items:center; list-style:none; margin:0; padding:0; }
+    .nav-links a { color:var(--gray-light); text-decoration:none; font-size:11px; font-weight:600; letter-spacing:2px; text-transform:uppercase; }
+    .nav-links a:hover,.nav-links a[aria-current="page"] { color:var(--gold); }
+    .hamburger { display:none; width:48px; height:48px; padding:12px; border:1px solid rgba(201,168,76,.35); background:transparent; }
+    .hamburger span { display:block; width:100%; height:2px; margin:4px 0; background:var(--gold); }
+    .mobile-menu { position:fixed; inset:0; z-index:1050; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:24px; background:rgba(8,8,8,.98); opacity:0; pointer-events:none; visibility:hidden; transition:opacity .25s ease; }
+    .mobile-menu.open { opacity:1; pointer-events:auto; visibility:visible; }
+    .mobile-menu-logo { position:absolute; top:20px; left:20px; }
+    .mobile-menu-logo img { display:block; width:92px; height:auto; }
+    .mobile-menu-close { position:absolute; top:20px; right:20px; width:48px; height:48px; border:1px solid rgba(201,168,76,.4); background:transparent; color:var(--gold); font-size:25px; }
+    .mobile-menu-links { display:flex; flex-direction:column; width:min(100% - 40px,480px); }
+    .mobile-menu-links a { padding:17px 8px; border-bottom:1px solid rgba(201,168,76,.12); color:var(--gray-light); text-align:center; text-decoration:none; font-size:14px; font-weight:600; letter-spacing:3px; text-transform:uppercase; }
+    .mobile-menu-links a:hover,.mobile-menu-links a[aria-current="page"] { color:var(--gold); }
+    .mobile-menu-footer { position:absolute; bottom:24px; color:#777; font-size:10px; letter-spacing:2px; text-transform:uppercase; }
+    .home-hero { min-height:min(780px,100svh); min-height:max(650px,min(780px,100svh)); position:relative; display:flex; align-items:flex-end; padding:160px 7vw 88px; isolation:isolate; overflow:hidden; }
+    .home-hero::after { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(5,5,5,.88),rgba(5,5,5,.56) 48%,rgba(5,5,5,.13)),linear-gradient(0deg,rgba(5,5,5,.6),transparent 55%); }
+    .home-hero-image { position:absolute; inset:0; z-index:-2; width:100%; height:100%; object-fit:cover; object-position:center; }
+    .hero-content { max-width:800px; }
+    .eyebrow,.section-label { color:var(--gold); font-size:10px; font-weight:700; letter-spacing:4px; text-transform:uppercase; }
+    .eyebrow { display:flex; align-items:center; gap:14px; margin-bottom:22px; }
+    .eyebrow::before { content:""; width:34px; height:1px; background:var(--gold); }
+    h1 { max-width:780px; margin:0; color:var(--white); font-size:clamp(44px,7.3vw,96px); font-weight:400; line-height:1.02; letter-spacing:-.045em; }
+    h1 em { color:var(--gold); font-style:normal; }
+    .hero-copy { max-width:600px; margin:24px 0 0; color:#e0dbd2; font-size:clamp(15px,1.5vw,18px); line-height:1.8; }
+    .hero-actions { display:flex; flex-wrap:wrap; gap:14px; margin-top:30px; }
+    .button { min-height:50px; display:inline-flex; align-items:center; justify-content:center; padding:14px 22px; border:1px solid var(--gold); color:var(--gold); text-decoration:none; font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; transition:background .2s,color .2s; }
+    .button.primary { background:var(--gold); color:var(--dark); }
+    .button:hover { background:var(--gold-light); border-color:var(--gold-light); color:var(--dark); }
+    .section { padding:96px 7vw; }
+    .section.alt { background:var(--dark2); }
+    .section-label { margin-bottom:16px; }
+    h2 { margin:0 0 24px; color:var(--white); font-size:clamp(32px,4.4vw,56px); font-weight:400; line-height:1.12; letter-spacing:-.035em; }
+    h2 em { color:var(--gold); font-style:normal; }
+    .section-intro { max-width:740px; margin:0; color:var(--gray-light); font-size:15px; line-height:1.85; }
+    .domain-grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px; margin-top:42px; }
+    .domain-card { position:relative; min-width:0; aspect-ratio:4/5; overflow:hidden; background:#171717; text-decoration:none; }
+    .domain-card img { width:100%; height:100%; display:block; object-fit:cover; transition:transform .4s ease; }
+    .domain-card::after { content:""; position:absolute; inset:25% 0 0; background:linear-gradient(transparent,rgba(0,0,0,.88)); }
+    .domain-card:hover img { transform:scale(1.04); }
+    .domain-title { position:absolute; z-index:1; bottom:20px; left:18px; right:18px; color:var(--white); font-size:clamp(14px,1.35vw,19px); font-weight:600; line-height:1.35; }
+    .about-grid { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(280px,.95fr); align-items:center; gap:7vw; }
+    .about-image { width:100%; max-height:500px; aspect-ratio:4/3; object-fit:cover; border:1px solid rgba(201,168,76,.2); }
+    .about-copy p { max-width:680px; color:var(--gray-light); font-size:14px; line-height:1.9; }
+    .download-links { display:flex; flex-wrap:wrap; gap:12px; margin-top:24px; }
+    .services-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1px; margin-top:42px; background:rgba(201,168,76,.14); }
+    .service-card { min-width:0; min-height:230px; padding:34px; background:#171717; }
+    .service-number { margin-bottom:24px; color:rgba(201,168,76,.34); font-size:42px; font-weight:300; line-height:1; }
+    .service-card h3 { margin:0 0 12px; color:var(--white); font-size:clamp(18px,2vw,25px); line-height:1.35; }
+    .service-card p { max-width:560px; margin:0; color:var(--gray-light); font-size:14px; line-height:1.8; }
+    .contact-band { display:flex; align-items:center; justify-content:space-between; gap:32px; padding:64px 7vw; background:linear-gradient(120deg,#191500,#111); border-top:1px solid rgba(201,168,76,.2); border-bottom:1px solid rgba(201,168,76,.2); }
+    .contact-band h2 { margin:0 0 10px; }
+    .contact-band p { margin:0; color:var(--gray-light); line-height:1.7; }
+    .contact-actions { display:flex; flex-wrap:wrap; gap:12px; }
+    footer { display:flex; align-items:center; justify-content:space-between; gap:24px; padding:28px 7vw; background:#050505; }
+    .footer-logo { width:150px; height:auto; }
+    .footer-copy { color:var(--gray); font-size:12px; }
+    @media (max-width:1050px) { .domain-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    @media (max-width:900px) { nav { height:80px; padding:0 24px; } .nav-links { display:none; } .hamburger { display:block; } .section { padding:76px 24px; } .home-hero { padding:140px 7vw 72px; } .about-grid { gap:36px; } .contact-band { padding:52px 24px; } footer { padding:24px; } }
+    @media (max-width:650px) { .home-hero { min-height:720px; min-height:max(680px,92svh); padding:130px 22px 56px; } .home-hero::after { background:linear-gradient(90deg,rgba(5,5,5,.75),rgba(5,5,5,.25)),linear-gradient(0deg,rgba(5,5,5,.76),transparent 65%); } h1 { font-size:clamp(42px,12vw,62px); } .hero-copy { font-size:15px; } .hero-actions,.download-links,.contact-actions { width:100%; } .hero-actions .button,.download-links .button,.contact-actions .button { flex:1 1 100%; width:100%; } .section { padding:64px 20px; } .domain-grid { grid-template-columns:1fr 1fr; gap:8px; margin-top:28px; } .domain-card { aspect-ratio:3/4; } .domain-card:nth-child(n+4) { display:block; } .domain-card:last-child { grid-column:1/-1; aspect-ratio:16/8; } .about-grid { grid-template-columns:1fr; } .about-image { order:2; max-height:340px; } .services-grid { grid-template-columns:1fr; margin-top:28px; } .service-card { min-height:0; padding:28px 22px; } .service-number { margin-bottom:16px; } .contact-band { align-items:stretch; flex-direction:column; padding:48px 20px; } footer { align-items:flex-start; flex-direction:column; padding:24px 20px; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <nav aria-label="Main navigation">
+    <a href="/" class="nav-logo" aria-label="PRINEX home"><img src="assets/images/site/logo-cropped.png" alt="PRINEX | Redefining Elegance" width="277" height="151"></a>
+    <ul class="nav-links">
+      <li><a href="/" aria-current="page">Home</a></li><li><a href="about.html">About Us</a></li><li><a href="expertise.html">Our Expertise</a></li><li><a href="project.html">Our Projects</a></li><li><a href="contact.html">Contact Us</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation" aria-controls="mobileMenu" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  </nav>
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Main navigation" aria-hidden="true" inert>
+    <a href="/" class="mobile-menu-logo" aria-label="PRINEX home"><img src="assets/images/site/logo-cropped.png" alt="PRINEX | Redefining Elegance" width="277" height="151"></a>
+    <button class="mobile-menu-close" type="button" aria-label="Close navigation">&times;</button>
+    <nav class="mobile-menu-links" aria-label="Mobile navigation"><a href="/" aria-current="page">Home</a><a href="about.html">About Us</a><a href="expertise.html">Our Expertise</a><a href="project.html">Our Projects</a><a href="contact.html">Contact Us</a></nav>
+    <div class="mobile-menu-footer" aria-hidden="true">PRINEX | Redefining Elegance</div>
+  </div>
+
+  <main id="main">
+    <section class="home-hero" aria-labelledby="homeTitle">
+      <img class="home-hero-image" src="assets/images/domains/hero-banner.png" alt="A contemporary home illuminated with warm architectural lighting" width="1536" height="1024" fetchpriority="high">
+      <div class="hero-content">
+        <div class="eyebrow">Lighting Expert</div>
+        <h1 id="homeTitle">Your strategic partner in <em>premium lighting</em></h1>
+        <p class="hero-copy">From luxury homes to commercial spaces, our lighting solutions elevate ambiance and bring architectural vision to life.</p>
+        <div class="hero-actions"><a class="button primary" href="contact.html">Book a Consultation</a><a class="button" href="project.html">Explore Our Projects</a></div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="expertiseTitle">
+      <div class="section-label">Our Lighting Expertise</div>
+      <h2 id="expertiseTitle">Comprehensive <em>lighting solutions</em></h2>
+      <p class="section-intro">Lighting designed around the way people live, work, and experience a space.</p>
+      <div class="domain-grid">
+        <a class="domain-card" href="office.html"><img src="assets/images/site/Office-lightings.png" alt="Architectural office lighting" width="1536" height="1024" loading="lazy"><span class="domain-title">Office Lighting</span></a>
+        <a class="domain-card" href="facade.html"><img src="assets/images/site/Facade-Lightings.png" alt="Facade lighting at dusk" width="1536" height="1024" loading="lazy"><span class="domain-title">Facade Lighting</span></a>
+        <a class="domain-card" href="residential.html"><img src="assets/images/site/Residential-Lightings.png" alt="Residential lighting design" width="1536" height="1024" loading="lazy"><span class="domain-title">Residential Lighting</span></a>
+        <a class="domain-card" href="hospitality.html"><img src="assets/images/site/Hospitality-Lightings.png" alt="Hospitality lighting" width="1536" height="1024" loading="lazy"><span class="domain-title">Hospitality Lighting</span></a>
+        <a class="domain-card" href="garden.html"><img src="assets/images/site/Garden-Lightings.png" alt="Landscape and garden lighting" width="1536" height="1024" loading="lazy"><span class="domain-title">Garden Lighting</span></a>
+      </div>
+    </section>
+
+    <section class="section alt" aria-labelledby="aboutTitle">
+      <div class="about-grid">
+        <div class="about-copy">
+          <div class="section-label">About PRINEX</div>
+          <h2 id="aboutTitle">We bring your <em>ideas to life</em></h2>
+          <p>Founded in July 2025, PRINEX is committed to setting new benchmarks in lighting design and execution.</p>
+          <p>Our full-scope approach from concept to final installation brings design precision, energy efficiency, and architectural harmony to every project.</p>
+          <div class="download-links"><a class="button" href="assets/downloads/PRINEX-Brochure.pdf" target="_blank" rel="noopener noreferrer">Company Brochure</a><a class="button" href="assets/downloads/PRINEX-Catalogue.pdf" target="_blank" rel="noopener noreferrer">Product Catalogue</a><a class="button" href="about.html">Our Story</a></div>
+        </div>
+        <img class="about-image" src="assets/images/hero/about-us.jpeg" alt="PRINEX architectural lighting project" width="1600" height="1067" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="servicesTitle">
+      <div class="section-label">What We Offer</div>
+      <h2 id="servicesTitle">Our <em>services</em></h2>
+      <div class="services-grid">
+        <article class="service-card"><div class="service-number">01</div><h3>Lighting Design &amp; Consultation</h3><p>We design tailored lighting concepts that blend creativity, technology, and functionality to bring every project to life.</p></article>
+        <article class="service-card"><div class="service-number">02</div><h3>Brand Partnerships &amp; Technical Expertise</h3><p>With 15+ global lighting brands, we deliver innovative solutions backed by deep technical know-how.</p></article>
+        <article class="service-card"><div class="service-number">03</div><h3>Long-Term Support &amp; Maintenance</h3><p>Our commitment continues after installation with reliable performance, after-sales service, and support.</p></article>
+        <article class="service-card"><div class="service-number">04</div><h3>Tailored, Experience-Driven Solutions</h3><p>Every project is unique. We adapt our expertise to deliver lighting experiences that match your vision.</p></article>
+      </div>
+    </section>
+
+    <section class="contact-band" aria-labelledby="contactTitle">
+      <div><div class="section-label">Contact PRINEX</div><h2 id="contactTitle">Let’s illuminate <em>your vision</em></h2><p>Tell us about your space, project, or lighting goals.</p></div>
+      <div class="contact-actions"><a class="button primary" href="contact.html">Start a Conversation</a><a class="button" href="tel:+919824268096">Call PRINEX</a><a class="button" href="https://wa.me/919824268096?text=Hello%20PRINEX%2C%20I%27d%20like%20to%20discuss%20a%20lighting%20project." target="_blank" rel="noopener noreferrer">WhatsApp</a></div>
+    </section>
+  </main>
+  <footer><a href="/" aria-label="PRINEX home"><img class="footer-logo" src="assets/images/site/logo-cropped.png" alt="PRINEX | Redefining Elegance" width="277" height="151" loading="lazy"></a><div class="footer-copy">&copy; 2025 prinex.co.in | PRINEX - Redefining Elegance</div></footer>
+  <script src="assets/js/site-enhancements.js" defer></script>
+</body>
+</html>

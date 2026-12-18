@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PRINEX | About Us</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#C9A84C;--gold-light:#E8C96B;--dark:#0a0a0a;--dark2:#111111;--dark3:#1a1a1a;--white:#ffffff;--gray:#888888;--gray-light:#cccccc;}
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family: 'Plus Jakarta Sans', sans-serif;background:var(--dark);color:#f5f0e8;overflow-x:hidden;cursor:none;}
+  .cursor{width:8px;height:8px;background:var(--gold);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);}
+  .cursor-ring{width:36px;height:36px;border:1px solid rgba(201,168,76,0.5);border-radius:50%;position:fixed;top:0;left:0;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:all 0.15s ease;}
+
+  /* NAV */
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: 110px; padding: 0 60px; display: flex; align-items: center; justify-content: space-between; background: linear-gradient(to bottom, rgba(10,10,10,0.97), transparent); transition: all 0.4s; overflow: visible; }
+  nav.scrolled { background: rgba(10,10,10,0.98); border-bottom: 1px solid rgba(201,168,76,0.15); height: 110px; padding: 0 60px; }
+  .nav-logo { display: flex; align-items: center; }
+  .nav-logo img { height: 250px; width: auto; display: block; transition: height 0.4s; }
+  nav.scrolled .nav-logo img { height: 250px; }
+  .nav-links{display:flex;gap:40px;list-style:none;align-items:center;}
+  .nav-links a{font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray-light);text-decoration:none;position:relative;transition:color 0.3s;align-items:center;}
+  .nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s;align-items:center;}
+  .nav-links a:hover,.nav-links a.active{color:var(--gold);}
+  .nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+
+  /* Hamburger button */
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;width:28px;z-index:1100;}
+  .hamburger span{display:block;width:100%;height:2px;background:var(--gold);transition:all 0.3s;}
+  .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  .hamburger.open span:nth-child(2){opacity:0;}
+  .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  /* Mobile dropdown menu */
+  .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(8,8,8,0.98);z-index:1050;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:32px;opacity:0;pointer-events:none;transition:opacity 0.35s;}
+  .mobile-menu.open{opacity:1;pointer-events:auto;}
+  .mobile-menu a{font-size:18px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gray-light);text-decoration:none;transition:color 0.3s;}
+  .mobile-menu a:hover,.mobile-menu a.active{color:var(--gold);}
+  .mobile-menu-logo{position:absolute;top:28px;left:24px;}
+  .mobile-menu-logo img{height:50px;}
+
+  /* HERO BANNER */
+  .page-hero{min-height:55vh;display:flex;align-items:flex-end;padding:0 60px 80px;position:relative;overflow:hidden;margin-top:96px;background-image:linear-gradient(135deg,rgba(20,18,12,0.98) 0%,rgba(20,18,12,0.82) 45%,rgba(10,10,10,0.92) 100%),url('assets/images/domains/hero-banner.png');background-size:cover;background-position:center right;background-repeat:no-repeat;}
+  .page-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 60%,rgba(201,168,76,0.1),transparent 55%);}
+  .page-hero-bg-text{position:absolute;right:40px;bottom:-20px;font-family: 'Plus Jakarta Sans', sans-serif;font-size:180px;font-weight:300;color:rgba(201,168,76,0.03);line-height:1;user-select:none;white-space:nowrap;}
+  .page-hero-tag{font-size:9px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:14px;}
+  .page-hero-tag::before{content:'';width:30px;height:1px;background:var(--gold);}
+  .hero-badge{width:72px;height:auto;display:block;margin-right:8px;}
+  .page-hero h1{font-family: 'Plus Jakarta Sans', sans-serif;font-size:clamp(52px,8vw,110px);font-weight:300;line-height:1;color:var(--white);max-width:700px;}
+  .page-hero h1 em{color:var(--gold);font-style:italic;}
+  .page-hero-sub{max-width:520px;font-size:14px;font-weight:300;line-height:1.8;color:var(--gray-light);margin-top:24px;}
+
+  /* SECTIONS */
+  .sec{padding:100px 60px;}
+  .sec.dark2{background:var(--dark2);}
+  .sec.dark3{background:var(--dark3);}  
+  .sec-label{font-size:9px;font-weight:700;letter-spacing:5px;text-transform:uppercase;color:var(--gold);margin-bottom:16px;display:flex;align-items:center;gap:14px;}
+  .sec-label::before{content:'';width:30px;height:1px;background:var(--gold);}
+  h2{font-family: 'Plus Jakarta Sans', sans-serif;font-size:clamp(32px,4vw,56px);font-weight:400;line-height:1.1;margin-bottom:40px;}
+  h2 strong{color:var(--gold);}
+  p.body-text{font-size:14px;font-weight:300;line-height:1.9;color:var(--gray-light);margin-bottom:20px;max-width:720px;}
+
+  /* STORY SPLIT */
+  .story-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+  .story-visual{position:relative;height:480px;}
+  .story-box{position:absolute;inset:0;background:linear-gradient(160deg,#0f0f0f,#141200);border:1px solid rgba(201,168,76,0.1);display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .story-box::before{content:'';position:absolute;top:0;left:0;width:50px;height:50px;border-top:1px solid rgba(201,168,76,0.5);border-left:1px solid rgba(201,168,76,0.5);}
+  .story-box::after{content:'';position:absolute;bottom:0;right:0;width:50px;height:50px;border-bottom:1px solid rgba(201,168,76,0.5);border-right:1px solid rgba(201,168,76,0.5);}
+  .story-image{width:100%;height:100%;object-fit:cover;display:block;}
+  .story-icon{width:100px;height:250px;color:rgba(201,168,76,0.15);}
+  .story-badge{position:absolute;bottom:30px;right:-16px;background:var(--gold);color:var(--dark);padding:18px 28px;font-family: 'Plus Jakarta Sans', sans-serif;z-index:2;}
+  .story-badge strong{font-size:44px;display:block;line-height:1;}
+  .story-badge span{font-size:12px;letter-spacing:2px;text-transform:uppercase;}
+
+  /* VALUES GRID */
+  .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:56px;}
+  .val-card{background:var(--dark3);padding:44px 36px;position:relative;transition:background 0.3s;}
+  .val-card:hover{background:#1f1f1f;}
+  .val-card h3{font-family: 'Plus Jakarta Sans', sans-serif;font-size:24px;color:var(--white);margin-bottom:12px;}
+  .val-card p{font-size:13px;line-height:1.8;color:var(--gray);font-weight:300;}
+  .val-card::after{content:'';position:absolute;bottom:0;left:36px;right:36px;height:1px;background:linear-gradient(to right,var(--gold),transparent);transform:scaleX(0);transform-origin:left;transition:transform 0.4s;}
+  .val-card:hover::after{transform:scaleX(1);}
+
+
+  /* TEAM / FOUNDER */
+  .founder-grid{display:grid;grid-template-columns:1fr 2fr;gap:60px;align-items:center;}
+  .founder-photo{aspect-ratio:3/4;background:linear-gradient(160deg,#141200,#1a1500);border:1px solid rgba(201,168,76,0.12);display:flex;align-items:center;justify-content:center;position:relative;}
+  .founder-photo::before{content:'';position:absolute;top:0;left:0;width:40px;height:40px;border-top:1px solid rgba(201,168,76,0.5);border-left:1px solid rgba(201,168,76,0.5);}
+  .founder-photo-icon{width:80px;height:80px;color:rgba(201,168,76,0.15);}
+  .founder-name{font-family: 'Plus Jakarta Sans', sans-serif;font-size:40px;font-weight:300;color:var(--white);margin-bottom:6px;}
+  .founder-title{font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:24px;}
+  .founder-quote{font-family: 'Plus Jakarta Sans', sans-serif;font-size:22px;font-weight:300;font-style:italic;color:rgba(201,168,76,0.8);line-height:1.5;margin-bottom:24px;border-left:2px solid var(--gold);padding-left:20px;}
+
+  /* CTA BAND */
+  .cta-band{background:linear-gradient(135deg,#141200,#1a1500);border-top:1px solid rgba(201,168,76,0.12);border-bottom:1px solid rgba(201,168,76,0.12);padding:80px 60px;display:flex;align-items:center;justify-content:space-between;gap:40px;}
+  .cta-band h2{font-family: 'Plus Jakarta Sans', sans-serif;font-size:clamp(28px,3vw,44px);font-weight:300;margin:0;}
+  .cta-band h2 em{color:var(--gold);font-style:italic;}
+  .btn-gold{padding:18px 48px;background:var(--gold);color:var(--dark);font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;text-decoration:none;transition:background 0.3s;white-space:nowrap;}
+  .btn-gold:hover{background:var(--gold-light);}
+
+  /* FOOTER */
+  footer{background:#050505;border-top:1px solid rgba(201,168,76,0.1);padding:32px 60px;display:flex;align-items:center;justify-content:space-between;}
+  .f-logo img{height:250px;opacity:0.85;}
+  .f-copy{font-size:11px;color:var(--gray);}
+
+  /* REVEAL */
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease;}
+  .reveal.visible{opacity:1;transform:translateY(0);}
+  .d1{transition-delay:0.1s;}.d2{transition-delay:0.2s;}.d3{transition-delay:0.3s;}.d4{transition-delay:0.4s;}
+
+ @media(max-width:900px){
+    nav{padding:14px 24px;}
+    .nav-links{display:none;}
+    .hamburger{display:flex;flex-direction:column;gap:5px;cursor:pointer;width:28px;z-index:1100;background:none;border:none;padding:0;}
+    .hamburger span{display:block;width:100%;height:2px;background:var(--gold);transition:all 0.35s;}
+    .hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+    .hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
+    .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+    .mobile-menu{position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(6,6,6,0.98);z-index:1050;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity 0.4s ease;}
+    .mobile-menu.open{opacity:1;pointer-events:auto;}
+    .mobile-menu-logo{position:absolute;top:20px;left:24px;}
+    .mobile-menu-logo img{height:52px;width:auto;}
+    .mobile-menu-close{position:absolute;top:24px;right:24px;width:40px;height:40px;background:transparent;border:1px solid rgba(201,168,76,0.3);color:var(--gold);font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s;}
+    .mobile-menu-close:hover{background:rgba(201,168,76,0.1);border-color:var(--gold);}
+    .mobile-menu-links{display:flex;flex-direction:column;align-items:center;width:100%;}
+    .mobile-menu-links a{font-size:13px;font-weight:600;letter-spacing:5px;text-transform:uppercase;color:rgba(255,255,255,0.4);text-decoration:none;padding:18px 0;width:100%;text-align:center;border-bottom:1px solid rgba(201,168,76,0.06);transition:all 0.3s;position:relative;}
+    .mobile-menu-links a:first-child{border-top:1px solid rgba(201,168,76,0.06);}
+    .mobile-menu-links a:hover,.mobile-menu-links a.active{color:var(--gold);background:rgba(201,168,76,0.04);}
+    .mobile-menu-links a.active::before{content:'';position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--gold);}
+    .mobile-menu-footer{position:absolute;bottom:32px;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:rgba(255,255,255,0.15);}.hamburger{display:flex;}    nav{padding:14px 24px;}
+    .nav-links{display:flex;gap:40px;list-style:none;align-items:center;}.nav-links li{margin:0;}.nav-links a{font-size:11px;font-weight:500;letter-spacing:2.5px;text-transform:uppercase;color:var(--gray-light);text-decoration:none;position:relative;transition:color 0.3s;}.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--gold);transition:width 0.3s;}.nav-links a:hover,.nav-links a.active{color:var(--gold);}.nav-links a:hover::after,.nav-links a.active::after{width:100%;}
+    .page-hero{padding:0 24px 60px;}
+    .page-hero-bg-text{display:none;}
+    .sec{padding:70px 24px;}
+    .story-grid{grid-template-columns:1fr;}
+    .story-visual{height:300px;}
+    .story-badge{right:0;}
+    .values-grid{grid-template-columns:1fr;}
+    .founder-grid{grid-template-columns:1fr;}
+    .cta-band{flex-direction:column;padding:60px 24px;text-align:center;}
+    footer{flex-direction:column;gap:16px;text-align:center;padding:28px 24px;}
+  }
+
+</style>
+<link rel="stylesheet" href="assets/css/site-enhancements.css">
+</head>
+<body>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+<div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+<nav id="navbar" aria-label="Main navigation">
+  <a href="/" class="nav-logo" aria-label="PRINEX home"><img src="assets/images/site/logo-cropped.png" alt="PRINEX | Redefining Elegance" width="277" height="151"></a>
+  <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="about.html" aria-current="page" class="active">About Us</a></li>
+      <li><a href="expertise.html">Our Expertise</a></li>
+      <li><a href="project.html">Our Projects</a></li>
+      <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" type="button" aria-label="Open navigation" aria-controls="mobileMenu" aria-expanded="false">
+    <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
+  </button>
+</nav>
+<div class="mobile-menu" id="mobileMenu" role="dialog" aria-modal="true" aria-label="Main navigation" aria-hidden="true" inert>
+  <a href="/" class="mobile-menu-logo" aria-label="PRINEX home"><img src="assets/images/site/logo-cropped.png" alt="PRINEX | Redefining Elegance" width="277" height="151"></a>
+  <button class="mobile-menu-close" type="button" aria-label="Close navigation">&times;</button>
+  <nav class="mobile-menu-links" aria-label="Mobile navigation">
+    <a href="/">Home</a>
+    <a href="about.html" aria-current="page" class="active">About Us</a>
+    <a href="expertise.html">Our Expertise</a>
+    <a href="project.html">Our Projects</a>
+    <a href="contact.html">Contact Us</a>
+  </nav>
+  <div class="mobile-menu-footer" aria-hidden="true">PRINEX | Redefining Elegance</div>
+</div>
+  <a href="/" class="nav-logo"><img src="assets/images/site/logo-cropped.png" alt="PRINEX" width="277" height="151"></a>
+</nav>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="page-hero-bg-text">About</div>
+  <div>
+    <div class="page-hero-tag"><img src="assets/images/site/logo-cropped.png" alt="" class="hero-badge" width="277" height="151"><span>Our Story</span></div>
+    <h1>About<br><em>US</em></h1>
+    <p class="page-hero-sub">To redefine what premium lighting means for homes, businesses, and public spaces across India.</p>
+  </div>
+</div>
+
+<!-- STORY -->
+<div class="sec">   
+  <div class="story-grid">
+    <div class="story-visual reveal">
+      <div class="story-box">
+        <img src="assets/images/hero/about-us.jpeg" alt="About PRINEX" class="story-image" width="1337" height="1177" loading="lazy" decoding="async">
+      </div>
+      <div class="story-badge"><strong>2025</strong><span>Founded</span></div>
+    </div>
+    <div class="reveal">
+      <div class="sec-label">Who We Are</div>
+      <h2>We are <strong>PRINEX | Redefining Elegance</strong></h2>
+      <p class="body-text">Founded in July 2025 in Vadodara, Gujarat, PRINEX | Redefining Elegance was born from a single belief  that great lighting is not just functional, it is transformational. We are a premium lighting solutions company that bridges the gap between world-class products and spaces that truly deserve them.</p>
+      <p class="body-text">We work across every domain  from intimate residential homes to large-scale infrastructure, from boutique hotels to corporate offices  bringing the same level of precision, elegance, and technical expertise to each and every project.</p>
+      <p class="body-text">PRINEX is not just a supplier. We are your strategic lighting partner, invested in your vision from the first consultation to the final installation and beyond.</p>
+    </div>
+  </div>
+</div>
+
+<!-- VALUES -->
+<div class="sec">
+  <div class="reveal"><div class="sec-label">What Drives Us</div></div>
+  <h2 class="reveal">Our core <strong>values</strong></h2>
+  <div class="values-grid">
+    <div class="val-card reveal d1">
+      <h3>Excellence</h3>
+      <p>We never settle for good enough. Every fixture placed, every lux calculated, every wire concealed done to the highest standard.</p>
+    </div>
+    <div class="val-card reveal d2">
+      <h3>Integrity</h3>
+      <p>Honest advice, transparent pricing, and genuine partnership. We recommend what is right for your project, not what is most profitable for us.</p>
+    </div>
+    <div class="val-card reveal d3">
+      <h3>Innovation</h3>
+      <p>We stay at the cutting edge of lighting technology so our clients always benefit from the most efficient and impactful solutions available.</p>
+    </div>
+  </div>
+</div>
+
+<!-- FOUNDER -->
+<div class="sec dark2">
+  <div class="reveal"><div class="sec-label">Leadership</div></div>
+  <h2 class="reveal">The person <strong>behind PRINEX | Redefining Elegance</strong></h2>
+  <div class="founder-grid" style="margin-top:48px;">
+    <div class="founder-photo reveal">
+      <img src="assets/images/team/amrish-rughani.jpeg" alt="Amrish Rughani" style="width:100%;height:100%;object-fit:cover;" width="960" height="1280" loading="lazy" decoding="async">
+    </div>
+    <div class="reveal d1">
+      <div class="founder-name">Amrish Rughani</div>
+      <div class="founder-title">Founder & Director · PRINEX</div>
+      <div class="founder-quote">"Light is the single most powerful tool to transform any space and we exist to make that transformation accessible to every ambitious project in India."</div>
+      <p class="body-text">With deep expertise in the lighting industry and a passion for architectural aesthetics, Amrish founded PRINEX with a clear mission  to bring world-class lighting design and premium global brands to Indian projects of every scale and type.</p>
+      <p class="body-text">His approach is consultative, meticulous, and client-first ensuring every project gets not just the right product, but the right experience from start to finish.</p>
+      <p class="body-text" style="margin-top:16px;"><strong style="color:var(--gold);">Contact:</strong> <a href="mailto:amrish@prinex.co.in" style="color:var(--gray-light);text-decoration:none;">amrish@prinex.co.in</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-band reveal">
+  <h2>Ready to start your <em>lighting journey?</em></h2>
+  <a href="contact.html" class="btn-gold">Get In Touch</a>
+</div>
+
+<footer>
+  <div class="f-logo"><img src="assets/images/site/logo-cropped.png" alt="PRINEX" width="277" height="151"></div>
+  <div class="f-copy">© 2025 prinex.co.in &nbsp;|&nbsp; Redefining Elegance</div>
+</footer>
+
+<script>
+  
+  const obs=new IntersectionObserver(en=>en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+// Mobile menu toggle
+  
+
+
+   
+</script>
+<script src="assets/js/site-enhancements.js" defer></script>
+</body>
+</html>
+
+
