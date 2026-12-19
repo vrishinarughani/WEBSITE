@@ -1,0 +1,25 @@
+{
+  "name": "prinex-studio",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "build": "node build.js",
+    "build:hosted": "node build.js --hosted",
+    "start:hosted": "node server.js --hosted",
+    "start": "node build.js && node --env-file-if-exists=.env server.js",
+    "test": "node build.js && node --test test/api.test.js",
+    "qa": "node build.js && node test/browser.js",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "axe-core": "^4.14.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}

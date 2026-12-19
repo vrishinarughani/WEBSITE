@@ -1,0 +1,26 @@
+# Inert template. Import only after approval of hosting costs and public access.
+services:
+  - type: web
+    name: prinex
+    runtime: node
+    region: singapore
+    branch: main
+    plan: 0.5c-512mb
+    numInstances: 1
+    autoDeployTrigger: 'off'
+    buildCommand: npm ci --omit=dev --ignore-scripts && npm run build:hosted
+    startCommand: npm run start:hosted
+    healthCheckPath: /healthz
+    disk:
+      name: enquiries
+      mountPath: /var/data/prinex
+      sizeGB: 1
+    envVars:
+      - key: NODE_VERSION
+        value: "22.x"
+      - key: NODE_ENV
+        value: production
+      - key: PUBLIC_ORIGIN
+        value: https://prinex.co.in
+      - key: INBOX_DIR
+        value: /var/data/prinex
