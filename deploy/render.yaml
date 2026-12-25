@@ -1,26 +1,86 @@
-# Inert template. Import only after approval of hosting costs and public access.
 services:
   - type: web
     name: prinex
-    runtime: node
-    region: singapore
+    runtime: static
     branch: main
-    plan: 0.5c-512mb
-    numInstances: 1
     autoDeployTrigger: 'off'
-    buildCommand: npm ci --omit=dev --ignore-scripts && npm run build:hosted
-    startCommand: npm run start:hosted
-    healthCheckPath: /healthz
-    disk:
-      name: enquiries
-      mountPath: /var/data/prinex
-      sizeGB: 1
+    buildCommand: npm run build:static
+    staticPublishPath: ./dist
     envVars:
       - key: NODE_VERSION
         value: "22.x"
-      - key: NODE_ENV
-        value: production
-      - key: PUBLIC_ORIGIN
-        value: https://prinex.co.in
-      - key: INBOX_DIR
-        value: /var/data/prinex
+      - key: SKIP_INSTALL_DEPS
+        value: "true"
+      - key: WEB3FORMS_FORM_ID
+        sync: false
+    headers:
+      - path: /*
+        name: Content-Security-Policy
+        value: "default-src 'self'; base-uri 'none'; frame-ancestors 'none'; object-src 'none'; form-action 'self' https://api.web3forms.com; connect-src 'self' https://api.web3forms.com; frame-src 'none'; worker-src 'none'"
+      - path: /*
+        name: X-Content-Type-Options
+        value: nosniff
+      - path: /*
+        name: X-Frame-Options
+        value: DENY
+      - path: /*
+        name: Referrer-Policy
+        value: strict-origin-when-cross-origin
+      - path: /*
+        name: Permissions-Policy
+        value: "camera=(), microphone=(), geolocation=()"
+    routes:
+      - type: redirect
+        source: /favicon.ico
+        destination: /assets/favicon.ico
+      - type: redirect
+        source: /PRINEX-Brochure.pdf
+        destination: /assets/downloads/brochure.pdf
+      - type: redirect
+        source: /PRINEX-Catalogue.pdf
+        destination: /assets/downloads/catalogue.pdf
+      - type: redirect
+        source: /garden.html
+        destination: /landscape
+      - type: redirect
+        source: /garden
+        destination: /landscape
+      - type: redirect
+        source: /expertise.html
+        destination: /solutions
+      - type: redirect
+        source: /expertise
+        destination: /solutions
+      - type: rewrite
+        source: /about
+        destination: /about.html
+      - type: rewrite
+        source: /solutions
+        destination: /solutions.html
+      - type: rewrite
+        source: /residential
+        destination: /residential.html
+      - type: rewrite
+        source: /office
+        destination: /office.html
+      - type: rewrite
+        source: /hospitality
+        destination: /hospitality.html
+      - type: rewrite
+        source: /landscape
+        destination: /landscape.html
+      - type: rewrite
+        source: /facade
+        destination: /facade.html
+      - type: rewrite
+        source: /infrastructure
+        destination: /infrastructure.html
+      - type: rewrite
+        source: /products
+        destination: /products.html
+      - type: rewrite
+        source: /contact
+        destination: /contact.html
+      - type: rewrite
+        source: /privacy
+        destination: /privacy.html

@@ -7,6 +7,7 @@
   },
   "scripts": {
     "build": "node build.js",
+    "build:static": "node build.js --static",
     "build:hosted": "node build.js --hosted",
     "start:hosted": "node server.js --hosted",
     "start": "node build.js && node --env-file-if-exists=.env server.js",

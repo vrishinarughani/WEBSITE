@@ -2,7 +2,13 @@ import { mkdirSync, writeFileSync, readFileSync, cpSync, existsSync } from 'node
 import { company as c, solutions, products, services, subjects } from './content.js'
 
 import { createHash } from 'node:crypto'
-const hosted = process.argv.includes('--hosted')
+const staticSite = process.argv.includes('--static')
+const hosted = staticSite || process.argv.includes('--hosted')
+const formId = process.env.WEB3FORMS_FORM_ID?.trim()
+if (staticSite && !/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(formId ?? '')) {
+  throw new Error('Set WEB3FORMS_FORM_ID to the public submission ID before building the static site.')
+}
+const formAction = staticSite ? 'https://api.web3forms.com/submit' : '/api/enquiries'
 function revision(path) {
   return createHash('sha256').update(readFileSync(path)).digest('hex').slice(0, 12)
 }
@@ -309,15 +315,16 @@ page(
  <section class="wrap block split contact"><div>${eyebrow('Contact details')}<h2>Get in touch</h2>
  <div class="direct"><a href="tel:${c.tel}">${c.phone}</a><a href="mailto:${c.email}">${c.email}</a>${action(c.whatsapp, 'WhatsApp')}</div>
  <h3>Visit PRINEX</h3><address>${c.address}</address><p>${c.hours}</p>${action(c.map, 'Get directions')}${pic(2, half)}</div>
- <form id="enquiry" data-hosted="${hosted}" method="post" action="/api/enquiries"><h2>Lighting enquiry</h2><p>Fields marked * are required.</p>
+ <form id="enquiry" data-hosted="${hosted}" method="post" action="${formAction}"><h2>Lighting enquiry</h2><p>Fields marked * are required.</p>
+ ${staticSite ? `<input type="hidden" name="access_key" value="${formId}"><input type="hidden" name="subject" value="PRINEX lighting enquiry">` : ''}
  <label>Your name *<input name="name" required minlength="2" maxlength="90" autocomplete="name"></label>
  <label>Email address *<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
  <label>Phone number<input type="tel" autocomplete="tel" name="phone" maxlength="24"></label>
  <label>Interested in<select name="topic">${subjects.map((t) => `<option>${t.replaceAll('&', '&amp;')}</option>`).join('')}</select></label>
  <label id="referenceField" hidden>Catalogue code<select name="code" disabled><option value="">Any fitting in this range</option>${products.flatMap((p) => [...new Set(p.views.map((v) => v.code).filter(Boolean))].map((code) => `<option data-family="${safe(p.name)}">${code}</option>`)).join('')}</select></label>
  <label>Your message *<textarea name="message" required minlength="10" maxlength="3000" rows="4" placeholder="Location, type of space and what you have in mind"></textarea></label>
- <label class="trap" aria-hidden="true">Leave empty<input tabindex="-1" autocomplete="off" name="website"></label>
- <p class="note">${hosted ? 'We save your enquiry for our team to review. For an immediate conversation, use phone or WhatsApp.' : 'This local preview saves enquiries on this computer. To contact PRINEX directly, use email or WhatsApp.'} <a href="/privacy">Privacy</a></p>
+ <label class="trap" aria-hidden="true">Leave empty<input tabindex="-1" autocomplete="off" name="${staticSite ? 'botcheck' : 'website'}"></label>
+ <p class="note">${staticSite ? 'For an immediate conversation, use phone or WhatsApp.' : hosted ? 'We save your enquiry for our team to review. For an immediate conversation, use phone or WhatsApp.' : 'This local preview saves enquiries on this computer. To contact PRINEX directly, use email or WhatsApp.'} <a href="/privacy">Privacy</a></p>
  <button class="action fill" type="submit">Submit enquiry ${icon('right')}</button><div id="status" role="status" aria-live="polite"></div></form></section>`,
   false,
 )
@@ -328,8 +335,8 @@ page(
   hero(64, 'PRINEX', 'Your <em>privacy.</em>', 'How this website handles your contact details.') +
     `
  <section class="wrap block prose"><h2>Lighting enquiries</h2><p>The form collects your name, email, optional phone number, area of interest and message so that a consultation can be arranged. Please leave sensitive information out of the message.</p>
- <p>${hosted ? 'PRINEX stores enquiries on a private server volume in Singapore for follow-up. Our team reviews submissions directly. The form sends no automatic email.' : `In this preview, submissions are saved on the computer running the website until its operator deletes them. They are not emailed to PRINEX. For a real consultation, contact <a href="mailto:${c.email}">${c.email}</a>.`}</p>
- <h2>Site access</h2><p>This site uses no tracking cookies. It temporarily counts requests by network address to limit spam. WhatsApp and Google Maps handle visits to their sites under their own privacy terms.</p>
+ <p>${staticSite ? 'Web3Forms processes the form and forwards your enquiry to PRINEX by email. We use your contact details to respond to your request.' : hosted ? 'PRINEX stores enquiries on a private server volume in Singapore for follow-up. Our team reviews submissions directly. The form sends no automatic email.' : `In this preview, submissions are saved on the computer running the website until its operator deletes them. They are not emailed to PRINEX. For a real consultation, contact <a href="mailto:${c.email}">${c.email}</a>.`}</p>
+ <h2>Site access</h2><p>This site uses no tracking cookies. ${staticSite ? 'Our form provider filters submissions for spam.' : 'It temporarily counts requests by network address to limit spam.'} WhatsApp and Google Maps handle visits to their sites under their own privacy terms.</p>
  <h2>Corrections and removal</h2><p>${hosted ? 'To request a correction or deletion, email' : 'Ask the preview operator to remove a local test submission. For information you have shared directly with PRINEX, email'} <a href="mailto:${c.email}">${c.email}</a>.</p></section>`,
   false,
 )

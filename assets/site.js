@@ -157,6 +157,8 @@ if (form) {
     event.preventDefault()
     if (submit.disabled) return
     const data = Object.fromEntries(new FormData(form))
+    const emailForm = form.action === 'https://api.web3forms.com/submit'
+    if (emailForm && data.botcheck) return
     for (const [name, message, valid] of [
       ['name', 'Please enter your name.', data.name.trim().length >= 2],
       ['email', 'Please include a valid email domain.', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)],
@@ -175,17 +177,24 @@ if (form) {
       }
     }
     submit.disabled = true
-    submit.textContent = 'Saving…'
+    submit.textContent = emailForm ? 'Sending…' : 'Saving…'
     status.textContent = ''
     status.classList.remove('error')
     try {
-      const response = await fetch('/api/enquiries', {
+      const response = await fetch(form.action, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
         body: JSON.stringify(data),
         signal: AbortSignal.timeout(15000),
       })
       const result = await response.json()
+      if (emailForm) {
+        if (!response.ok || result?.success !== true) throw new Error('Submission unconfirmed')
+        form.reset()
+        updateCodes()
+        status.textContent = 'Thank you. Your enquiry has been submitted to PRINEX.'
+        return
+      }
       if (response.status !== 201 || !result.reference) {
         status.classList.add('error')
         status.textContent = result.error || 'Unable to confirm submission. Please contact us by phone.'
